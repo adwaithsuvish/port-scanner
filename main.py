@@ -1,5 +1,27 @@
 import socket
 from concurrent.futures import ThreadPoolExecutor
+import argparse
+
+parser = argparse.ArgumentParser(description="Scans the ports of a specific ip address",prog="main.py")
+
+target1_argument = parser.add_mutually_exclusive_group(required=True)
+target2_argument = parser.add_mutually_exclusive_group(required=True)
+
+target1_argument.add_argument("-i","--ip",help="Specify the ip address")
+target1_argument.add_argument("-u","--url",help="Specify the url/weblink")
+target2_argument.add_argument("--tcp",action="store_true",help="Specify the TCP protocol")
+target2_argument.add_argument("--udp",action="store_true",help="Specify the UDP protocol")
+args = parser.parse_args()
+url = args.url
+ip = args.ip
+if args.tcp:
+     choice = "TCP"
+else:
+     choice = "UDP"
+
+if url:
+     ip = socket.gethostbyname(url)
+
 
 
 
@@ -39,8 +61,6 @@ def ports_checker_UDP(port):
     finally:
         s.close()
 
-choice = input("Enter protocol (TCP/UDP OR BOTH)")
-ip = input("Enter the IP address or domain name: ")
 if not ip[0:4].isnumeric():
     ip = socket.gethostbyname(ip)
 f =  open (f"{ip}_ports.txt", "w")
